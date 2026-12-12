@@ -1,0 +1,15 @@
+# Copy to android/local.properties (gitignored) and fill in what applies.
+
+# Android SDK location.
+sdk.dir=/opt/homebrew/share/android-commandlinetools
+
+# Optional host defaults compiled into BuildConfig. They prefill Settings on a fresh install;
+# leave them out and the app starts with blank URLs and asks for one.
+# rex-bridge behind Tailscale Serve.
+rex.bridgeUrl=https://my-mac.example.ts.net:8460
+# Rex Server's own tsnet endpoint, used by the Direct Rex transport.
+rex.directRexUrl=https://my-mac-rex.example.ts.net
+# Bosun realtime proxy, the Direct-mode voice fallback.
+rex.bosunUrl=https://my-mac.example.ts.net:8496
+# Working directory prefilled in the New Session sheet.
+rex.sessionCwd=/Users/you/Developer

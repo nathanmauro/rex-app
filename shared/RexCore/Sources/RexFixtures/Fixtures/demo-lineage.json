@@ -1,0 +1,546 @@
+{
+  "protocolVersion": "rex-bridge.v1",
+  "byBlockId": {
+    "block:019af8a0-2001-7000-8000-000000000001": {
+      "ok": true,
+      "protocolVersion": "rex-bridge.v1",
+      "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+      "etag": "demo-lin-2001-v1",
+      "generatedAt": "2026-12-08T03:00:00.000Z",
+      "host": { "name": "my-mac" },
+      "root": {
+        "source": "claude",
+        "sessionId": "019af8a0-c001",
+        "title": "Bridge WS & Guarded Send",
+        "cwd": "/Users/dev/Developer/proj/rex-app",
+        "model": "claude-mythos-5-2",
+        "startedAt": "2026-12-08T02:10:00.000Z",
+        "profile": "~/.claude"
+      },
+      "runs": [
+        {
+          "runId": "wf_10e4bd80-6b5",
+          "kind": "claude-workflow",
+          "name": "sixes-train-3",
+          "summary": "Review, fix, scratch-git merge train, and headless verification pass.",
+          "status": "killed",
+          "startedAt": "2026-12-08T02:12:00.000Z",
+          "durationMs": 2640000,
+          "agentCount": 12,
+          "totalTokens": 2814920,
+          "totalToolCalls": 486,
+          "phases": [
+            {
+              "index": 1,
+              "title": "Review",
+              "detail": "one cold reviewer per feature",
+              "done": 5,
+              "total": 5,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a06155c7b35cfa618",
+                  "label": "review:title",
+                  "status": "done",
+                  "verdict": "mergeable",
+                  "summary": "Title screen identity holds at 1x/2x scale; no clipped CTA bounds or off-identity fonts.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:12:05.000Z",
+                  "durationMs": 182400,
+                  "toolCalls": 34,
+                  "tokens": 184210,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a17266d8c46dfb729",
+                  "label": "review:endgame",
+                  "status": "done",
+                  "verdict": "mergeable",
+                  "summary": "Overtime tiebreaker state resets cleanly after rematch without leaking timers.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:12:08.000Z",
+                  "durationMs": 214900,
+                  "toolCalls": 41,
+                  "tokens": 219840,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a28377e9d57egc830",
+                  "label": "review:coach",
+                  "status": "done",
+                  "verdict": "mergeable",
+                  "summary": "Coach overlay suggestions stay within 2 lines and never occlude the goal crease.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:12:10.000Z",
+                  "durationMs": 195300,
+                  "toolCalls": 38,
+                  "tokens": 203110,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a39488f0e68fhd941",
+                  "label": "review:replay",
+                  "status": "done",
+                  "verdict": "mergeable",
+                  "summary": "Replay scrubber keeps deterministic ball physics checksums across 10x seeks.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:12:12.000Z",
+                  "durationMs": 228100,
+                  "toolCalls": 44,
+                  "tokens": 241500,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a40599a1f79gie052",
+                  "label": "review:quick",
+                  "status": "done",
+                  "verdict": "not-mergeable",
+                  "summary": "Quick-match spawn camera snaps 1 frame late on restart; off-identity flash reproduced.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:12:14.000Z",
+                  "durationMs": 246800,
+                  "toolCalls": 49,
+                  "tokens": 268320,
+                  "hasTranscript": true
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "title": "Fix",
+              "detail": "fresh fixer for real issues only",
+              "done": 1,
+              "total": 1,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a51600b2a80hjf163",
+                  "label": "fix:quick:1",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "Pre-warmed camera rig matrix before first render tick; zero off-identity frames across 20 restarts.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:17:02.000Z",
+                  "durationMs": 312400,
+                  "toolCalls": 58,
+                  "tokens": 312900,
+                  "hasTranscript": true
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "title": "Merge",
+              "detail": "scratch-git merge train, then publish",
+              "done": 2,
+              "total": 2,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a62711c3b91ikg274",
+                  "label": "merge:A",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "Merged title, endgame, and quick-camera fix cleanly on scratch branch with zero conflicts.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:23:10.000Z",
+                  "durationMs": 144200,
+                  "toolCalls": 27,
+                  "tokens": 159400,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a73822d4c02jlh385",
+                  "label": "merge:B",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "Merged coach HUD and replay scrubber; resolved one barrel export ordering conflict.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:26:00.000Z",
+                  "durationMs": 162700,
+                  "toolCalls": 31,
+                  "tokens": 176280,
+                  "hasTranscript": true
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "title": "Verify",
+              "detail": "plays, identity, fun",
+              "done": 3,
+              "total": 3,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a3e90ba8b59bfb3c5",
+                  "label": "verify:plays",
+                  "status": "done",
+                  "verdict": "pass-with-defects",
+                  "summary": "14/14 full-game play loops succeeded; minor stick-shadow flicker behind west goal crease.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:29:12.000Z",
+                  "durationMs": 421500,
+                  "toolCalls": 73,
+                  "tokens": 418900,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a84933e5d13kmi496",
+                  "label": "verify:identity",
+                  "status": "done",
+                  "verdict": "pass",
+                  "summary": "Palette contrast, turf grain, and jersey silhouettes match target look across all 4 cameras.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:29:15.000Z",
+                  "durationMs": 288600,
+                  "toolCalls": 46,
+                  "tokens": 274110,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.a95044f6e24lnj507",
+                  "label": "verify:fun",
+                  "status": "done",
+                  "verdict": "pass",
+                  "summary": "Average shot tempo and pass completion hit target pacing band with responsive stick checks.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:29:18.000Z",
+                  "durationMs": 244000,
+                  "toolCalls": 35,
+                  "tokens": 236850,
+                  "hasTranscript": true
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "title": "Close",
+              "detail": "fix verified defects, then recheck",
+              "done": 0,
+              "total": 1,
+              "status": "killed",
+              "stages": [
+                {
+                  "agentId": "cw.wf_10e4bd80-6b5.aa615507f35mok618",
+                  "label": "close:fix",
+                  "status": "killed",
+                  "verdict": null,
+                  "summary": "Aborted mid-run while narrowing west crease shadow bias.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:37:00.000Z",
+                  "durationMs": null,
+                  "toolCalls": 12,
+                  "tokens": 119500,
+                  "hasTranscript": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "agentId": "c.a9120f34e1b2c3d40",
+          "parentAgentId": null,
+          "depth": 1,
+          "source": "claude",
+          "kind": "claude-agent",
+          "label": "Audit DEC 2004 paste guard references",
+          "agentType": "Explore",
+          "status": "done",
+          "summary": "Located all 4 terminal.input call sites and mode query caches.",
+          "model": "claude-opus-4-6",
+          "startedAt": "2026-12-08T02:55:20.000Z",
+          "durationMs": 14200,
+          "toolCalls": 9,
+          "tokens": 18420,
+          "turnId": "turn:2001-02",
+          "hasTranscript": true
+        }
+      ],
+      "previousAgents": [
+        {
+          "epochId": "ep:demo-2001-prev",
+          "source": "claude",
+          "sessionId": "019af890-b990",
+          "title": "Initial Rex rev-37 framing spike",
+          "startedAt": "2026-12-08T00:40:00.000Z",
+          "endedAt": "2026-12-08T02:09:50.000Z",
+          "current": false
+        },
+        {
+          "epochId": "ep:demo-2001-cur",
+          "source": "claude",
+          "sessionId": "019af8a0-c001",
+          "title": "Bridge WS & Guarded Send",
+          "startedAt": "2026-12-08T02:10:00.000Z",
+          "endedAt": null,
+          "current": true
+        }
+      ],
+      "truncated": false
+    },
+    "block:019af8a0-2002-7000-8000-000000000002": {
+      "ok": true,
+      "protocolVersion": "rex-bridge.v1",
+      "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+      "etag": "demo-lin-2002-v1",
+      "generatedAt": "2026-12-08T03:00:00.000Z",
+      "host": { "name": "my-mac" },
+      "root": {
+        "source": "codex",
+        "sessionId": "019af8a0-x002",
+        "title": "Android ANSI VT Parser",
+        "cwd": "/Users/dev/Developer/proj/rex-app",
+        "model": "gpt-5.3-codex",
+        "startedAt": "2026-12-08T02:40:00.000Z",
+        "profile": "~/.codex"
+      },
+      "runs": [],
+      "agents": [
+        {
+          "agentId": "x.019af8a0-7111-7000-8000-000000000101",
+          "parentAgentId": null,
+          "depth": 1,
+          "source": "codex",
+          "kind": "codex-thread",
+          "label": "Mendel",
+          "agentType": "research",
+          "status": "done",
+          "summary": "Verified UTF-8 split surrogate fuzz cases against VtParser.kt.",
+          "model": "gpt-5.3-codex",
+          "startedAt": "2026-12-08T02:44:12.000Z",
+          "durationMs": 42100,
+          "toolCalls": null,
+          "tokens": 31200,
+          "turnId": null,
+          "hasTranscript": true
+        },
+        {
+          "agentId": "x.019af8a0-7112-7000-8000-000000000102",
+          "parentAgentId": null,
+          "depth": 1,
+          "source": "codex",
+          "kind": "codex-thread",
+          "label": "Curie",
+          "agentType": "verifier",
+          "status": "running",
+          "summary": "Running 256-color SGR regression suite.",
+          "model": "gpt-5.3-codex",
+          "startedAt": "2026-12-08T02:58:00.000Z",
+          "durationMs": 19500,
+          "toolCalls": null,
+          "tokens": 12450,
+          "turnId": null,
+          "hasTranscript": true
+        }
+      ],
+      "previousAgents": [
+        {
+          "epochId": "ep:demo-2002-cur",
+          "source": "codex",
+          "sessionId": "019af8a0-x002",
+          "title": "Android ANSI VT Parser",
+          "startedAt": "2026-12-08T02:40:00.000Z",
+          "endedAt": null,
+          "current": true
+        }
+      ],
+      "truncated": false
+    },
+    "block:019af8a0-2006-7000-8000-000000000006": {
+      "ok": true,
+      "protocolVersion": "rex-bridge.v1",
+      "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+      "etag": "demo-lin-2006-v1",
+      "generatedAt": "2026-12-08T03:00:00.000Z",
+      "host": { "name": "my-mac" },
+      "root": {
+        "source": "claude",
+        "sessionId": "019af8a0-c006",
+        "title": "Gate 2 Typing Race Harness",
+        "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+        "model": "claude-mythos-5-2",
+        "startedAt": "2026-12-08T02:48:00.000Z",
+        "profile": "~/.claude-work"
+      },
+      "runs": [
+        {
+          "runId": "wf_68f9bded-86a",
+          "kind": "claude-workflow",
+          "name": "sixes-train-3b",
+          "summary": "Targeted close-out pass for west goal shadow bias and recheck.",
+          "status": "running",
+          "startedAt": "2026-12-08T02:51:00.000Z",
+          "durationMs": null,
+          "agentCount": 2,
+          "totalTokens": 248300,
+          "totalToolCalls": 41,
+          "phases": [
+            {
+              "index": 1,
+              "title": "Close",
+              "detail": "apply targeted fix",
+              "done": 1,
+              "total": 1,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "cw.wf_68f9bded-86a.ab726618a46npl729",
+                  "label": "close:fix",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "Adjusted directional shadow normal bias on crease mesh from 0.002 to 0.0045.",
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:51:04.000Z",
+                  "durationMs": 141000,
+                  "toolCalls": 24,
+                  "tokens": 162400,
+                  "hasTranscript": true
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "title": "Recheck",
+              "detail": "re-verify plays and shadow seam",
+              "done": 0,
+              "total": 1,
+              "status": "running",
+              "stages": [
+                {
+                  "agentId": "cw.wf_68f9bded-86a.ac837729b57oqm830",
+                  "label": "close:recheck",
+                  "status": "running",
+                  "verdict": null,
+                  "summary": null,
+                  "model": "claude-mythos-5-2",
+                  "startedAt": "2026-12-08T02:54:10.000Z",
+                  "durationMs": null,
+                  "toolCalls": 17,
+                  "tokens": 85900,
+                  "hasTranscript": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "agents": [],
+      "previousAgents": [
+        {
+          "epochId": "ep:demo-2006-cur",
+          "source": "claude",
+          "sessionId": "019af8a0-c006",
+          "title": "Gate 2 Typing Race Harness",
+          "startedAt": "2026-12-08T02:48:00.000Z",
+          "endedAt": null,
+          "current": true
+        }
+      ],
+      "truncated": false
+    },
+    "block:019af8a0-2008-7000-8000-000000000008": {
+      "ok": true,
+      "protocolVersion": "rex-bridge.v1",
+      "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+      "etag": "demo-lin-2008-v1",
+      "generatedAt": "2026-12-08T03:00:00.000Z",
+      "host": { "name": "my-mac" },
+      "root": {
+        "source": "agy",
+        "sessionId": "019af8a0-8008-7000-8000-000000000008",
+        "title": "Nightly Repo Health Swarm",
+        "cwd": "/Users/dev/Developer/proj/cockpit",
+        "model": "gemini-4-neon",
+        "startedAt": "2026-12-08T02:30:00.000Z",
+        "profile": "~/.gemini/antigravity"
+      },
+      "runs": [
+        {
+          "runId": "swarm-nightly-health",
+          "kind": "agy-swarm",
+          "name": "Nightly Repo Health Swarm",
+          "summary": "Check dirty trees, stale worktrees, and LaunchAgent health across proj/.",
+          "status": "completed",
+          "startedAt": "2026-12-08T02:30:05.000Z",
+          "durationMs": 98000,
+          "agentCount": 2,
+          "totalTokens": null,
+          "totalToolCalls": null,
+          "phases": [
+            {
+              "index": 1,
+              "title": "Audit",
+              "detail": null,
+              "done": 2,
+              "total": 2,
+              "status": "done",
+              "stages": [
+                {
+                  "agentId": "g.08a4838e-3d5c-4e8b-ae0a-7b57c19e43c8",
+                  "label": "worktree-sweep",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "@coordinator [done] Scanned 14 repos; 2 clean feature worktrees active, 0 orphans.",
+                  "model": "gemini-4-neon",
+                  "startedAt": "2026-12-08T02:30:06.000Z",
+                  "durationMs": 41000,
+                  "toolCalls": 11,
+                  "tokens": null,
+                  "hasTranscript": true
+                },
+                {
+                  "agentId": "g.19b5949f-4e6d-4f9c-bf1b-8c68d20f54d9",
+                  "label": "svc-probe",
+                  "status": "done",
+                  "verdict": "done",
+                  "summary": "@coordinator [done] All 3 core cockpit-svc daemons healthy on loopback.",
+                  "model": "gemini-4-neon",
+                  "startedAt": "2026-12-08T02:30:06.000Z",
+                  "durationMs": 29000,
+                  "toolCalls": 6,
+                  "tokens": null,
+                  "hasTranscript": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "agentId": "g.08a4838e-3d5c-4e8b-ae0a-7b57c19e43c8",
+          "parentAgentId": null,
+          "depth": 1,
+          "source": "agy",
+          "kind": "agy-subagent",
+          "label": "Swarm Worker (worktree-sweep)",
+          "agentType": "worker",
+          "status": "done",
+          "summary": "Scanned 14 repos; 0 orphans.",
+          "model": null,
+          "startedAt": "2026-12-08T02:30:47.000Z",
+          "durationMs": null,
+          "toolCalls": 11,
+          "tokens": null,
+          "turnId": "turn:agy-4",
+          "hasTranscript": true
+        }
+      ],
+      "previousAgents": [
+        {
+          "epochId": "ep:demo-2008-cur",
+          "source": "agy",
+          "sessionId": "019af8a0-8008-7000-8000-000000000008",
+          "title": "Nightly Repo Health Swarm",
+          "startedAt": "2026-12-08T02:30:00.000Z",
+          "endedAt": null,
+          "current": true
+        }
+      ],
+      "truncated": false
+    }
+  }
+}

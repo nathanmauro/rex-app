@@ -1,0 +1,218 @@
+{
+  "protocolVersion": "rex-bridge.v1",
+  "byBlockId": {
+    "block:019af8a0-2001-7000-8000-000000000001": {
+      "ok": true,
+      "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+      "truncated": false,
+      "git": {
+        "repo": "rex-app",
+        "rootPath": "/Users/dev/Developer/proj/rex-app",
+        "branch": "feat/guarded-send",
+        "upstream": "origin/feat/guarded-send",
+        "ahead": 2,
+        "behind": 0,
+        "dirty": true,
+        "stagedCount": 1,
+        "unstagedCount": 2,
+        "untrackedCount": 1,
+        "added": 142,
+        "removed": 28
+      },
+      "files": [
+        {
+          "path": "bridge/src/send.ts",
+          "status": "modified",
+          "added": 114,
+          "removed": 22,
+          "binary": false,
+          "patch": "@@ -42,10 +42,27 @@ export async function guardedSend(req: SendRequest): Promise<SendResponse> {\n-  await rex.writeRaw(req.blockId, req.text + '\\r');\n-  return { ok: true, status: 'sent' };\n+  const existing = idempotency.get(req.idempotencyKey);\n+  if (existing) {\n+    if (existing.digest !== digest) {\n+      throw new BridgeError(409, 'duplicate_idempotency_key', 'Key reused with different payload.');\n+    }\n+    return { ...existing.response, status: 'deduped' };\n+  }\n+\n+  if (block.state === 'blocked') {\n+    throw new BridgeError(409, 'agent_blocked', 'Answer the active prompt instead of sending raw text.');\n+  }\n+\n+  const hasNewline = req.text.includes('\\n');\n+  const modes = await rex.getModes(req.blockId);\n+  if (hasNewline && !modes.bracketedPaste2004 && !req.flattenNewlines && !req.allowUnsafeNewlines) {\n+    throw new BridgeError(409, 'mode_2004_off', 'Multi-line paste blocked while DEC mode 2004 is OFF.');\n+  }\n+\n+  const payload = req.flattenNewlines ? req.text.replace(/\\r?\\n+/g, ' ') : req.text;\n+  const parts = [{ paste: payload }, ...(req.submit === false ? [] : [{ key: 'enter' }])];\n+  const written = await rex.terminalInput(req.sessionId, req.blockId, parts);\n+  return recordClaim(req.idempotencyKey, digest, written, modes.bracketedPaste2004);\n }"
+        },
+        {
+          "path": "bridge/src/prompt-verifier.ts",
+          "status": "modified",
+          "added": 28,
+          "removed": 6,
+          "binary": false,
+          "patch": "@@ -19,6 +19,14 @@ export async function verifyAndAnswerPrompt(input: AnswerInput) {\n+  const elapsed = Date.now() - Date.parse(prompt.paintedAt);\n+  const waitMs = Math.max(0, prompt.armDelayMs - elapsed);\n+  if (waitMs > 0) {\n+    await Bun.sleep(waitMs);\n+  }\n+  const refreshed = await readPromptFingerprint(input.blockId);\n+  if (refreshed !== input.fingerprint) {\n+    throw new BridgeError(409, 'prompt_changed', 'Prompt changed before key could be written.');\n+  }"
+        }
+      ]
+    },
+    "block:019af8a0-2002-7000-8000-000000000002": {
+      "ok": true,
+      "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+      "truncated": false,
+      "git": {
+        "repo": "rex-app",
+        "rootPath": "/Users/dev/Developer/proj/rex-app",
+        "branch": "feat/vt-canvas",
+        "upstream": null,
+        "ahead": 1,
+        "behind": 0,
+        "dirty": true,
+        "stagedCount": 0,
+        "unstagedCount": 2,
+        "untrackedCount": 1,
+        "added": 318,
+        "removed": 19
+      },
+      "files": [
+        {
+          "path": "android/app/src/main/java/dev/nathan/rex/vt/VtGrid.kt",
+          "status": "modified",
+          "added": 64,
+          "removed": 11,
+          "binary": false,
+          "patch": "@@ -142,8 +142,10 @@ data class VtLine(\n   val cells: Array<VtCell>,\n+  val isSoftWrapped: Boolean = false,\n )\n \n fun resetForSnapshot() {\n+  suppressScrollCallback = true\n   ring.clear()\n+  suppressScrollCallback = false\n }"
+        }
+      ]
+    },
+    "block:019af8a0-2004-7000-8000-000000000004": {
+      "ok": true,
+      "blockId": "block:019af8a0-2004-7000-8000-000000000004",
+      "truncated": false,
+      "git": {
+        "repo": "rex-app",
+        "rootPath": "/Users/dev/Developer/proj/rex-app",
+        "branch": "feat/vt-canvas",
+        "upstream": null,
+        "ahead": 1,
+        "behind": 0,
+        "dirty": true,
+        "stagedCount": 0,
+        "unstagedCount": 2,
+        "untrackedCount": 1,
+        "added": 318,
+        "removed": 19
+      },
+      "files": [
+        {
+          "path": "android/app/src/main/java/dev/nathan/rex/vt/VtGrid.kt",
+          "status": "modified",
+          "added": 64,
+          "removed": 11,
+          "binary": false,
+          "patch": "@@ -142,8 +142,10 @@ data class VtLine(\n   val cells: Array<VtCell>,\n+  val isSoftWrapped: Boolean = false,\n )"
+        }
+      ]
+    },
+    "block:019af8a0-2005-7000-8000-000000000005": {
+      "ok": true,
+      "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+      "truncated": false,
+      "git": {
+        "repo": "bosun",
+        "rootPath": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+        "branch": "feat/rex-adapter",
+        "upstream": "origin/main",
+        "ahead": 3,
+        "behind": 0,
+        "dirty": true,
+        "stagedCount": 1,
+        "unstagedCount": 1,
+        "untrackedCount": 0,
+        "added": 86,
+        "removed": 41
+      },
+      "files": [
+        {
+          "path": "src/attach/rex.mjs",
+          "status": "modified",
+          "added": 86,
+          "removed": 41,
+          "binary": false,
+          "patch": "@@ -88,7 +88,12 @@ export class RexWatchdog {\n-  static HANDOVER_MS = 5000;\n+  static INITIAL_MS = 8000;\n+  static STEADY_MS = 3000;\n+  static HANDOVER_MS = 2000;\n+\n+  recordInboundBytes(totalBytes) {\n+    if (totalBytes > this.lastBytes) this.resetBackoff();\n+    this.lastBytes = totalBytes;\n+  }"
+        }
+      ]
+    },
+    "block:019af8a0-2006-7000-8000-000000000006": {
+      "ok": true,
+      "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+      "truncated": false,
+      "git": {
+        "repo": "bosun",
+        "rootPath": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+        "branch": "feat/rex-adapter",
+        "upstream": "origin/main",
+        "ahead": 3,
+        "behind": 0,
+        "dirty": true,
+        "stagedCount": 1,
+        "unstagedCount": 1,
+        "untrackedCount": 0,
+        "added": 86,
+        "removed": 41
+      },
+      "files": [
+        {
+          "path": "research/rex-gate2/bench-socket.mjs",
+          "status": "added",
+          "added": 86,
+          "removed": 0,
+          "binary": false,
+          "patch": "@@ -0,0 +1,12 @@\n+import { connectRexControl } from '../../src/attach/rex.mjs';\n+\n+const client = await connectRexControl(process.env.REX_SCRATCH_SOCKET);\n+const t0 = performance.now();\n+await client.rpc('server.version', {});\n+console.log(`rpc=${(performance.now() - t0).toFixed(2)}ms`);"
+        }
+      ]
+    },
+    "block:019af8a0-2003-7000-8000-000000000003": {
+      "ok": true,
+      "blockId": "block:019af8a0-2003-7000-8000-000000000003",
+      "truncated": false,
+      "git": {
+        "repo": "rex-app",
+        "rootPath": "/Users/dev/Developer/proj/rex-app",
+        "branch": "main",
+        "upstream": "origin/main",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "stagedCount": 0,
+        "unstagedCount": 0,
+        "untrackedCount": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "files": []
+    },
+    "block:019af8a0-2007-7000-8000-000000000007": {
+      "ok": true,
+      "blockId": "block:019af8a0-2007-7000-8000-000000000007",
+      "truncated": false,
+      "git": {
+        "repo": "bosun",
+        "rootPath": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+        "branch": "feat/rex-adapter",
+        "upstream": "origin/main",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "stagedCount": 0,
+        "unstagedCount": 0,
+        "untrackedCount": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "files": []
+    },
+    "block:019af8a0-2008-7000-8000-000000000008": {
+      "ok": true,
+      "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+      "truncated": false,
+      "git": {
+        "repo": "cockpit",
+        "rootPath": "/Users/dev/Developer/proj/cockpit",
+        "branch": "main",
+        "upstream": "origin/main",
+        "ahead": 0,
+        "behind": 0,
+        "dirty": false,
+        "stagedCount": 0,
+        "unstagedCount": 0,
+        "untrackedCount": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "files": []
+    }
+  }
+}

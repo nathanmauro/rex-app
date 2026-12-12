@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "spec": "rex.data.terminal.v1 §1.3 authenticated APC byte automaton",
+  "defaultMaxApcBytes": 65536,
+  "prefixHex": "1b5f726578313b",
+  "vectors": [
+    {
+      "name": "ghostsnp_basic_resize_and_live_vt",
+      "description": "Leading GHOSTSNP binary snapshot discarded up through first authenticated resize APC; subsequent theme APC and VT delivered live.",
+      "nonces": ["1844674407370955161"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlABAP9C3q2+7xtfcmV4MTsxODQ0Njc0NDA3MzcwOTU1MTYxO3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjEyMCwicm93cyI6NDAsImNlbGxfd2lkdGhfcHgiOjgsImNlbGxfaGVpZ2h0X3B4IjoxNiwib3duZXIiOiJjbGllbnQ6bWFjIn0bXBtfcmV4MTsxODQ0Njc0NDA3MzcwOTU1MTYxO3sidHlwZSI6InRoZW1lIiwic2NoZW1lIjoiZGFyayJ9G1wbWzMybWhlbGxvG1swbQo=",
+      "partitions": [[1], [3], [7, 1, 1, 5], [16, 4, 2, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "218",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "G1szMm1oZWxsbxtbMG0K",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 120,
+            "rows": 40,
+            "cell_width_px": 8,
+            "cell_height_px": 16,
+            "owner": "client:mac"
+          },
+          {
+            "type": "theme",
+            "scheme": "dark"
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "ghostsnp_literal_esc_underscore_unterminated",
+      "description": "B10: raw 0x1b 0x5f bytes inside GHOSTSNP with NO ST terminator (including back-to-back and directly preceding real marker) must never swallow the initial resize APC.",
+      "nonces": ["1844674407370955161"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlAAG18AmaobXxtfG19yZXgxG19yZXgxOzE4NDQ2NzQ0MDczNzA5NTUxNjE7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6ODAsInJvd3MiOjI0fRtcYWZ0ZXItc25hcA==",
+      "partitions": [[1], [2], [9, 1, 1, 1, 1, 1], [15, 7, 3, 50]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "100",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "YWZ0ZXItc25hcA==",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 80,
+            "rows": 24
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "ghostsnp_right_prefix_wrong_nonce",
+      "description": "Valid ESC _ rex1; prefix with wrong nonce, leading-zero nonce, empty nonce, hex nonce, and >20-digit nonce inside GHOSTSNP are ignored while seeking.",
+      "nonces": ["1844674407370955161"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlAbX3JleDE7OTk5OTk5O3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjEwLCJyb3dzIjoxMH0bXBtfcmV4MTswMTg0NDY3NDQwNzM3MDk1NTE2MTt7InR5cGUiOiJyZXNpemUiLCJjb2xzIjoxMSwicm93cyI6MTF9G1wbX3JleDE7O3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjEyLCJyb3dzIjoxMn0bXBtfcmV4MTsweDEyMzt7InR5cGUiOiJyZXNpemUiLCJjb2xzIjoxMywicm93cyI6MTN9G1wbX3JleDE7MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxO3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjE0LCJyb3dzIjoxNH0bXBtfcmV4MTs5OTk5OTk5OTk5OTk5OTk5OTk5OTt7InR5cGUiOiJyZXNpemUiLCJjb2xzIjoxNSwicm93cyI6MTV9G1wbX3JleDE7MTg0NDY3NDQwNzM3MDk1NTE2MTt7InR5cGUiOiJyZXNpemUiLCJjb2xzIjoxMDAsInJvd3MiOjMwfRtcb2s=",
+      "partitions": [[1], [5], [13, 17, 19]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "431",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "b2s=",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 100,
+            "rows": 30
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "ghostsnp_unterminated_auth_candidate_before_real_resize",
+      "description": "Authenticated marker with unterminated body immediately followed by a real authenticated resize APC recovers via bodyEsc reprocessing ESC then _.",
+      "nonces": ["1844674407370955161"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlAbX3JleDE7MTg0NDY3NDQwNzM3MDk1NTE2MTt7InR5cGUiOiJwYXJ0aWFsX25vX3N0IhtfcmV4MTsxODQ0Njc0NDA3MzcwOTU1MTYxO3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjkyLCJyb3dzIjoyOH0bXHJlY292ZXJlZA==",
+      "partitions": [[1], [2], [4], [30, 1, 1, 1, 50]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "133",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "cmVjb3ZlcmVk",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 92,
+            "rows": 28
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "seeking_body_cap_trips_then_recovers_valid_resize",
+      "description": "Exceeding maxApcBytes (64) on an authenticated body flushes and reprocesses the offending byte in ground, allowing a subsequent valid resize APC to succeed.",
+      "nonces": ["42"],
+      "initialPhase": "seeking",
+      "maxApcBytes": 64,
+      "inputBase64": "R0hPU1RTTlAbX3JleDE7NDI7YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEbX3JleDE7NDI7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6ODgsInJvd3MiOjI2fRtcbGl2ZSE=",
+      "partitions": [[1], [7], [70, 5, 1, 1, 1, 64]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "137",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "bGl2ZSE=",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 88,
+            "rows": 26
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "exact_cap_boundary_64_accepted_and_65_flushed_live",
+      "description": "In live mode with maxApcBytes=64, a 64-byte authenticated JSON body followed by ESC \\ is accepted, while a 65-byte body flushes raw candidate bytes verbatim to VT.",
+      "nonces": ["42"],
+      "initialPhase": "live",
+      "maxApcBytes": 64,
+      "inputBase64": "G19yZXgxOzQyO3sidHlwZSI6InRoZW1lIiwicGFkIjoieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4In0bXBtfcmV4MTs0Mjt7InR5cGUiOiJ0aGVtZSIsInBhZCI6Inl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXkifRtcdGFpbA==",
+      "partitions": [[1], [3], [11, 63, 1, 1, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "157",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "G19yZXgxOzQyO3sidHlwZSI6InRoZW1lIiwicGFkIjoieXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eSJ9G1x0YWls",
+        "events": [
+          {
+            "type": "theme",
+            "pad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "live_forgery_passthrough",
+      "description": "In live phase, look-alikes without a valid epoch nonce (wrong nonce, leading zero, hex, Kitty graphics APC) pass through verbatim as VT data with zero APC events.",
+      "nonces": ["1844674407370955161"],
+      "initialPhase": "live",
+      "inputBase64": "cHJlfBtfcmV4MTsxODQ0Njc0NDA3MzcwOTU1MTYyO3sidHlwZSI6ImNoaWxkX2V4aXRlZCIsImV4aXRfY29kZSI6OTl9G1x8G19yZXgxOzB4MTIzO3sidHlwZSI6InRoZW1lIn0bXHwbX3JleDE7MDE4NDQ2NzQ0MDczNzA5NTUxNjE7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6MSwicm93cyI6MX0bXHwbX0dhPVQsZj0yNDtBQUFBG1x8cG9zdA==",
+      "partitions": [[1], [2], [7], [11, 13, 17]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "193",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "cHJlfBtfcmV4MTsxODQ0Njc0NDA3MzcwOTU1MTYyO3sidHlwZSI6ImNoaWxkX2V4aXRlZCIsImV4aXRfY29kZSI6OTl9G1x8G19yZXgxOzB4MTIzO3sidHlwZSI6InRoZW1lIn0bXHwbX3JleDE7MDE4NDQ2NzQ0MDczNzA5NTUxNjE7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6MSwicm93cyI6MX0bXHwbX0dhPVQsZj0yNDtBQUFBG1x8cG9zdA==",
+        "events": [],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "live_child_exited_exit_code_and_max_uint64_nonce",
+      "description": "B9: child_exited emits exit_code (non-zero and zero), supporting full 20-digit UINT64_MAX nonce.",
+      "nonces": ["18446744073709551615"],
+      "initialPhase": "live",
+      "inputBase64": "YmVmb3JlG19yZXgxOzE4NDQ2NzQ0MDczNzA5NTUxNjE1O3sidHlwZSI6ImNoaWxkX2V4aXRlZCIsImV4aXRfY29kZSI6MTM3fRtcbWlkG19yZXgxOzE4NDQ2NzQ0MDczNzA5NTUxNjE1O3sidHlwZSI6ImNoaWxkX2V4aXRlZCIsImV4aXRfY29kZSI6MH0bXGFmdGVy",
+      "partitions": [[1], [3], [27, 1, 1, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "150",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "YmVmb3JlbWlkYWZ0ZXI=",
+        "events": [
+          {
+            "type": "child_exited",
+            "exit_code": 137
+          },
+          {
+            "type": "child_exited",
+            "exit_code": 0
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "live_unknown_apc_swallowed",
+      "description": "In live phase, an authenticated APC with an unknown type is swallowed (neither VT nor emitted event).",
+      "nonces": ["777"],
+      "initialPhase": "live",
+      "inputBase64": "bGVmdBtfcmV4MTs3Nzc7eyJ0eXBlIjoiZnV0dXJlX2NhcGFiaWxpdHkiLCJ2IjoyfRtccmlnaHQ=",
+      "partitions": [[1], [4], [12, 12, 12]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "56",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "bGVmdHJpZ2h0",
+        "events": [],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "seeking_non_resize_protocol_violation",
+      "description": "An authenticated non-resize APC (e.g. theme) arriving while still seeking raises protocolViolation and keeps phase in seeking.",
+      "nonces": ["777"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlABAhtfcmV4MTs3Nzc7eyJ0eXBlIjoidGhlbWUiLCJzY2hlbWUiOiJsaWdodCJ9G1w=",
+      "partitions": [[1], [5]],
+      "expected": {
+        "phase": "seeking",
+        "bytesConsumed": "56",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "",
+        "events": [],
+        "protocolViolation": true
+      }
+    },
+    {
+      "name": "multi_nonce_epoch_resume",
+      "description": "Pin P1: framer accepts any nonce in epoch.nonces (supporting rotated nonce across RESUME).",
+      "nonces": ["1844674407370955161", "9876543210123456789"],
+      "initialPhase": "seeking",
+      "inputBase64": "R0hPU1RTTlAbX3JleDE7MTg0NDY3NDQwNzM3MDk1NTE2MTt7InR5cGUiOiJyZXNpemUiLCJjb2xzIjoxMDAsInJvd3MiOjMyfRtcb25lLRtfcmV4MTs5ODc2NTQzMjEwMTIzNDU2Nzg5O3sidHlwZSI6InJlc2l6ZSIsImNvbHMiOjEyMCwicm93cyI6NDB9G1x0d28=",
+      "partitions": [[1], [3], [19, 23]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "149",
+        "sawGhostsnpMagic": true,
+        "vtBase64": "b25lLXR3bw==",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 100,
+            "rows": 32
+          },
+          {
+            "type": "resize",
+            "cols": 120,
+            "rows": 40
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "body_esc_reprocess_live_csi_and_double_esc",
+      "description": "In live phase, an unclosed authenticated body interrupted by ESC [ or ESC ESC _ flushes all bytes before trailing ESC and reprocesses ESC then b verbatim.",
+      "nonces": ["42"],
+      "initialPhase": "live",
+      "inputBase64": "G19yZXgxOzQyO3siYnJva2VuIjoxG1szMW1yZWQbWzBtG19yZXgxOzQyO3siYnJva2VuIjoyGxtfcmV4MTs0Mjt7InR5cGUiOiJjaGlsZF9leGl0ZWQiLCJleGl0X2NvZGUiOjJ9G1xlbmQ=",
+      "partitions": [[1], [2], [5], [22, 1, 1, 1, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "107",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "G19yZXgxOzQyO3siYnJva2VuIjoxG1szMW1yZWQbWzBtG19yZXgxOzQyO3siYnJva2VuIjoyG2VuZA==",
+        "events": [
+          {
+            "type": "child_exited",
+            "exit_code": 2
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "no_ghostsnp_magic_still_seeks_resize",
+      "description": "GHOSTSNP magic is telemetry-only; a stream without GHOSTSNP prefix still discards bytes until the first authenticated resize APC.",
+      "nonces": ["42"],
+      "initialPhase": "seeking",
+      "inputBase64": "qrvM3e7/ABEbX3JleDE7NDI7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6NjAsInJvd3MiOjIwfRtcaGk=",
+      "partitions": [[1], [4], [8, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "59",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "aGk=",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 60,
+            "rows": 20
+          }
+        ],
+        "protocolViolation": false
+      }
+    },
+    {
+      "name": "prefix_reprocess_overlapping_esc",
+      "description": "An ESC byte appearing inside prefix(k) flushes the earlier prefix and restarts at prefix(1) on the new ESC so ESC _ r ESC _ rex1;... matches cleanly.",
+      "nonces": ["42"],
+      "initialPhase": "live",
+      "inputBase64": "G19yZXgbX3JleDE7NDI7eyJ0eXBlIjoicmVzaXplIiwiY29scyI6NzAsInJvd3MiOjIyfRtcIQ==",
+      "partitions": [[1], [2], [5, 1, 100]],
+      "expected": {
+        "phase": "live",
+        "bytesConsumed": "55",
+        "sawGhostsnpMagic": false,
+        "vtBase64": "G19yZXgh",
+        "events": [
+          {
+            "type": "resize",
+            "cols": 70,
+            "rows": 22
+          }
+        ],
+        "protocolViolation": false
+      }
+    }
+  ]
+}

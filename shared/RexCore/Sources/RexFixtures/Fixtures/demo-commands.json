@@ -1,0 +1,139 @@
+{
+  "protocolVersion": "rex-bridge.v1",
+  "byBlockId": {
+    "block:019af8a0-2001-7000-8000-000000000001": {
+      "source": "claude",
+      "commands": [
+        {
+          "id": "toolu_2001_01",
+          "turnId": "turn:2001-02",
+          "agentId": null,
+          "tool": "Bash",
+          "command": "git -C /Users/dev/Developer/proj/rex-app status -sb",
+          "description": "Inspect dirty working tree before editing send guard",
+          "cwd": "/Users/dev/Developer/proj/rex-app",
+          "startedAt": "2026-12-08T02:55:40.000Z",
+          "durationMs": 42,
+          "exitCode": 0,
+          "status": "ok",
+          "background": false,
+          "outputPreview": "## feat/guarded-send...origin/feat/guarded-send [ahead 2]\n M bridge/src/send.ts\n M bridge/src/prompt-verifier.ts",
+          "outputMediaId": null,
+          "truncated": false
+        },
+        {
+          "id": "toolu_2001_02",
+          "turnId": "turn:2001-02",
+          "agentId": null,
+          "tool": "Bash",
+          "command": "bun test bridge/test/guards-and-store.test.ts",
+          "description": "Verify DEC 2004 guard and atomic store tests",
+          "cwd": "/Users/dev/Developer/proj/rex-app",
+          "startedAt": "2026-12-08T02:56:15.000Z",
+          "durationMs": 412,
+          "exitCode": 0,
+          "status": "ok",
+          "background": false,
+          "outputPreview": "9 pass\n0 fail\nRan 9 tests across 1 file. [412ms]",
+          "outputMediaId": null,
+          "truncated": false
+        },
+        {
+          "id": "toolu_2001_03",
+          "turnId": "turn:2001-04",
+          "agentId": null,
+          "tool": "Bash",
+          "command": "bun test bridge/src/send.test.ts --bail --timeout 15000",
+          "description": "Run isolated guarded send integration harness",
+          "cwd": "/Users/dev/Developer/proj/rex-app",
+          "startedAt": "2026-12-08T02:59:48.000Z",
+          "durationMs": null,
+          "exitCode": null,
+          "status": "running",
+          "background": false,
+          "outputPreview": null,
+          "outputMediaId": null,
+          "truncated": false
+        },
+        {
+          "id": "toolu_2001_stage_01",
+          "turnId": "turn:cw-verify-1",
+          "agentId": "cw.wf_10e4bd80-6b5.a3e90ba8b59bfb3c5",
+          "tool": "Bash",
+          "command": "node scripts/verify-plays.mjs --games 14 --screenshot verify-plays-frame.png",
+          "description": "Run 14 headless play loops and capture crease frame",
+          "cwd": "/Users/dev/Developer/proj/acme",
+          "startedAt": "2026-12-08T02:31:00.000Z",
+          "durationMs": 18420,
+          "exitCode": 0,
+          "status": "ok",
+          "background": false,
+          "outputPreview": "14/14 loops completed\nwrote verify-plays-frame.png (160x100)",
+          "outputMediaId": null,
+          "truncated": false
+        }
+      ]
+    },
+    "block:019af8a0-2002-7000-8000-000000000002": {
+      "source": "codex",
+      "commands": [
+        {
+          "id": "call_2002_01",
+          "turnId": "turn:call_2002_01",
+          "agentId": null,
+          "tool": "exec_command",
+          "command": "./gradlew :app:testDebugUnitTest --tests '*VtParser*'",
+          "description": "Run Android VT parser unit tests",
+          "cwd": "/Users/dev/Developer/proj/rex-app/android",
+          "startedAt": "2026-12-08T02:52:00.000Z",
+          "durationMs": 6210,
+          "exitCode": 1,
+          "status": "error",
+          "background": false,
+          "outputPreview": "VtParserTest > splitUtf8ThreeByteSequence FAILED\n  expected: <─> but was: <?>\nProcess exited with code 1",
+          "outputMediaId": null,
+          "truncated": false
+        },
+        {
+          "id": "call_2002_02",
+          "turnId": "turn:call_2002_02",
+          "agentId": null,
+          "tool": "exec_command",
+          "command": "./gradlew :app:testDebugUnitTest --tests '*VtParser*'",
+          "description": "Re-run VT parser tests after carry buffer fix",
+          "cwd": "/Users/dev/Developer/proj/rex-app/android",
+          "startedAt": "2026-12-08T02:57:10.000Z",
+          "durationMs": 4890,
+          "exitCode": 0,
+          "status": "ok",
+          "background": false,
+          "outputPreview": "BUILD SUCCESSFUL in 4s\n23 tests passed, 0 failed",
+          "outputMediaId": null,
+          "truncated": false
+        }
+      ]
+    },
+    "block:019af8a0-2008-7000-8000-000000000008": {
+      "source": "agy",
+      "commands": [
+        {
+          "id": "agy-3-0",
+          "turnId": "turn:agy-3",
+          "agentId": null,
+          "tool": "run_command",
+          "command": "cockpit-svc ls --json",
+          "description": "Check LaunchAgent service health",
+          "cwd": "/Users/dev/Developer/proj/cockpit",
+          "startedAt": "2026-12-08T02:30:10.000Z",
+          "durationMs": 115,
+          "exitCode": 0,
+          "status": "ok",
+          "background": false,
+          "outputPreview": "rex-bridge: up (7460)\nbosun-livekit: up (7880)\nbosun-realtime: up (7496)",
+          "outputMediaId": null,
+          "truncated": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1143 @@
+{
+  "ok": true,
+  "protocolVersion": "rex-bridge.v1",
+  "mode": "demo",
+  "revision": 42,
+  "generatedAt": "2026-12-08T03:00:00.000Z",
+  "host": {
+    "hostId": "host:019af8a0-0001-7000-8000-000000000001",
+    "hostName": "my-mac",
+    "tailnetUrl": "https://my-mac.example.ts.net:8460",
+    "directRexUrl": "https://my-mac-rex.example.ts.net",
+    "rexApiRevision": 37,
+    "rexServerVersion": "1.0.2-preview.2",
+    "rexConnected": true
+  },
+  "attentionCount": 2,
+  "counts": {
+    "all": 8,
+    "pinned": 1,
+    "needsYou": 3,
+    "blocked": 2,
+    "error": 1,
+    "working": 2,
+    "done": 1,
+    "idle": 2,
+    "unread": 4
+  },
+  "sessions": [
+    {
+      "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+      "label": "rex-app",
+      "revision": 19,
+      "activeWindowId": "window:019af8a0-1101-7000-8000-000000000001",
+      "windows": [
+        {
+          "windowId": "window:019af8a0-1101-7000-8000-000000000001",
+          "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+          "label": "Agents",
+          "index": 0,
+          "focusedBlockId": "block:019af8a0-2001-7000-8000-000000000001",
+          "panes": [
+            {
+              "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+              "layer": "tiled",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.52,
+              "h": 1.0,
+              "focused": true,
+              "state": "blocked",
+              "agent": "claude",
+              "title": "Bridge WS & Guarded Send"
+            },
+            {
+              "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+              "layer": "tiled",
+              "x": 0.52,
+              "y": 0.0,
+              "w": 0.48,
+              "h": 1.0,
+              "focused": false,
+              "state": "working",
+              "agent": "codex",
+              "title": "Android ANSI VT Parser"
+            }
+          ]
+        },
+        {
+          "windowId": "window:019af8a0-1102-7000-8000-000000000002",
+          "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+          "label": "Servers",
+          "index": 1,
+          "focusedBlockId": "block:019af8a0-2004-7000-8000-000000000004",
+          "panes": [
+            {
+              "blockId": "block:019af8a0-2003-7000-8000-000000000003",
+              "layer": "tiled",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 1.0,
+              "h": 0.55,
+              "focused": false,
+              "state": "idle",
+              "agent": "shell",
+              "title": "Web & Bridge Servers"
+            },
+            {
+              "blockId": "block:019af8a0-2004-7000-8000-000000000004",
+              "layer": "tiled",
+              "x": 0.0,
+              "y": 0.55,
+              "w": 1.0,
+              "h": 0.45,
+              "focused": true,
+              "state": "error",
+              "agent": "shell",
+              "title": "Gradle Assemble Build"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sessionId": "session:019af8a0-1002-7000-8000-000000000002",
+      "label": "bosun-voice",
+      "revision": 14,
+      "activeWindowId": "window:019af8a0-1201-7000-8000-000000000001",
+      "windows": [
+        {
+          "windowId": "window:019af8a0-1201-7000-8000-000000000001",
+          "sessionId": "session:019af8a0-1002-7000-8000-000000000002",
+          "label": "Realtime",
+          "index": 0,
+          "focusedBlockId": "block:019af8a0-2005-7000-8000-000000000005",
+          "panes": [
+            {
+              "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+              "layer": "tiled",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.55,
+              "h": 1.0,
+              "focused": true,
+              "state": "blocked",
+              "agent": "claude",
+              "title": "LiveKit Handover Watchdog"
+            },
+            {
+              "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+              "layer": "tiled",
+              "x": 0.55,
+              "y": 0.0,
+              "w": 0.45,
+              "h": 0.5,
+              "focused": false,
+              "state": "working",
+              "agent": "claude",
+              "title": "Gate 2 Typing Race Harness"
+            },
+            {
+              "blockId": "block:019af8a0-2007-7000-8000-000000000007",
+              "layer": "tiled",
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.45,
+              "h": 0.5,
+              "focused": false,
+              "state": "idle",
+              "agent": "shell",
+              "title": "zsh · bosun worktree"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sessionId": "session:019af8a0-1003-7000-8000-000000000003",
+      "label": "cockpit-ops",
+      "revision": 9,
+      "activeWindowId": "window:019af8a0-1301-7000-8000-000000000001",
+      "windows": [
+        {
+          "windowId": "window:019af8a0-1301-7000-8000-000000000001",
+          "sessionId": "session:019af8a0-1003-7000-8000-000000000003",
+          "label": "Swarm",
+          "index": 0,
+          "focusedBlockId": "block:019af8a0-2008-7000-8000-000000000008",
+          "panes": [
+            {
+              "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+              "layer": "tiled",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 1.0,
+              "h": 1.0,
+              "focused": true,
+              "state": "done",
+              "agent": "agy",
+              "title": "Nightly Repo Health Swarm"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+      "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+      "windowId": "window:019af8a0-1101-7000-8000-000000000001",
+      "sessionLabel": "rex-app",
+      "windowLabel": "Agents",
+      "title": "Bridge WS & Guarded Send",
+      "agent": "claude",
+      "agentApp": "claude-code",
+      "state": "blocked",
+      "blockedKind": "permission",
+      "progress": null,
+      "lastWords": "Run Bash: bun test bridge/src/send.test.ts --bail --timeout 15000",
+      "cwd": "/Users/dev/Developer/proj/rex-app",
+      "repo": "rex-app",
+      "branch": "feat/guarded-send",
+      "dirty": true,
+      "diffAdded": 142,
+      "diffRemoved": 28,
+      "ports": [],
+      "hasTranscript": true,
+      "transcriptProfile": "~/.claude",
+      "voiceAttached": false,
+      "lastExit": null,
+      "mode2004": true,
+      "cols": 118,
+      "rows": 42,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": true,
+      "muted": false,
+      "unread": true,
+      "unreadCount": 1,
+      "updatedAt": "2026-12-08T02:59:48.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": {
+        "promptId": "prompt:019af8a0-5001-7000-8000-000000000001",
+        "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+        "kind": "permission",
+        "title": "Permission required",
+        "question": "Allow Claude to run the guarded-send test suite against a scratch socket?",
+        "commandPreview": "bun test bridge/src/send.test.ts --bail --timeout 15000",
+        "fingerprint": "fp_9b2c4e18a7f031d6",
+        "paintedAt": "2026-12-08T02:59:47.600Z",
+        "armDelayMs": 300,
+        "allowCustomText": true,
+        "options": [
+          {
+            "optionId": "opt_allow_once",
+            "label": "Allow once",
+            "shortLabel": "Allow once",
+            "description": "Runs this exact test command one time.",
+            "isDefault": true,
+            "style": "primary",
+            "requiresConfirm": false,
+            "confirmLabel": null,
+            "inlineVisible": true
+          },
+          {
+            "optionId": "opt_allow_session",
+            "label": "Always allow bun test in rex-app",
+            "shortLabel": "Always allow",
+            "description": "Widens Bash approval for the rest of this session.",
+            "isDefault": false,
+            "style": "warning",
+            "requiresConfirm": true,
+            "confirmLabel": "Confirm allow",
+            "inlineVisible": true
+          },
+          {
+            "optionId": "opt_deny",
+            "label": "Deny & explain",
+            "shortLabel": "Deny",
+            "description": "Cancels the tool call and leaves Claude awaiting instructions.",
+            "isDefault": false,
+            "style": "danger",
+            "requiresConfirm": false,
+            "confirmLabel": null,
+            "inlineVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+      "sessionId": "session:019af8a0-1002-7000-8000-000000000002",
+      "windowId": "window:019af8a0-1201-7000-8000-000000000001",
+      "sessionLabel": "bosun-voice",
+      "windowLabel": "Realtime",
+      "title": "LiveKit Handover Watchdog",
+      "agent": "claude",
+      "agentApp": "claude-code",
+      "state": "blocked",
+      "blockedKind": "question",
+      "progress": null,
+      "lastWords": "When Wi-Fi drops mid-turn on Tailscale, trigger 2s make-before-break rejoin?",
+      "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+      "repo": "bosun",
+      "branch": "feat/rex-adapter",
+      "dirty": true,
+      "diffAdded": 86,
+      "diffRemoved": 41,
+      "ports": [],
+      "hasTranscript": true,
+      "transcriptProfile": "~/.claude",
+      "voiceAttached": true,
+      "lastExit": null,
+      "mode2004": true,
+      "cols": 124,
+      "rows": 44,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": true,
+      "unreadCount": 1,
+      "updatedAt": "2026-12-08T02:59:12.000Z",
+      "elevatedChildStatus": true,
+      "flavor": "terminal",
+      "prompt": {
+        "promptId": "prompt:019af8a0-5002-7000-8000-000000000002",
+        "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+        "kind": "question",
+        "title": "Question from subagent",
+        "question": "When Wi-Fi drops mid-turn on Tailscale, should the watchdog trigger an immediate make-before-break rejoin?",
+        "commandPreview": null,
+        "fingerprint": "fp_31a8d07c5521e9b4",
+        "paintedAt": "2026-12-08T02:59:11.500Z",
+        "armDelayMs": 300,
+        "allowCustomText": true,
+        "options": [
+          {
+            "optionId": "opt_handover_2s",
+            "label": "2s post-handover rejoin (Recommended)",
+            "shortLabel": "2s rejoin",
+            "description": "Matches tuned Android watchdog (8s initial / 3s steady / 2s handover).",
+            "isDefault": true,
+            "style": "primary",
+            "requiresConfirm": false,
+            "confirmLabel": null,
+            "inlineVisible": true
+          },
+          {
+            "optionId": "opt_handover_5s",
+            "label": "5s conservative retry",
+            "shortLabel": "5s retry",
+            "description": "Lower churn on flaky elevators, slightly longer silence gap.",
+            "isDefault": false,
+            "style": "default",
+            "requiresConfirm": false,
+            "confirmLabel": null,
+            "inlineVisible": true
+          },
+          {
+            "optionId": "opt_handover_os",
+            "label": "Wait for OS link event only",
+            "shortLabel": "OS event",
+            "description": "Risks 5–27s silent ICE stall behind Tailscale VPN.",
+            "isDefault": false,
+            "style": "warning",
+            "requiresConfirm": true,
+            "confirmLabel": "Confirm OS",
+            "inlineVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "blockId": "block:019af8a0-2004-7000-8000-000000000004",
+      "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+      "windowId": "window:019af8a0-1102-7000-8000-000000000002",
+      "sessionLabel": "rex-app",
+      "windowLabel": "Servers",
+      "title": "Gradle Assemble Build",
+      "agent": "shell",
+      "agentApp": "java",
+      "state": "error",
+      "blockedKind": null,
+      "progress": null,
+      "lastWords": "e: VtGrid.kt:148:24 Unresolved reference 'isSoftWrapped' (exit 1)",
+      "cwd": "/Users/dev/Developer/proj/rex-app/android",
+      "repo": "rex-app",
+      "branch": "feat/vt-canvas",
+      "dirty": true,
+      "diffAdded": 318,
+      "diffRemoved": 19,
+      "ports": [],
+      "hasTranscript": false,
+      "transcriptProfile": null,
+      "voiceAttached": false,
+      "lastExit": 1,
+      "mode2004": true,
+      "cols": 140,
+      "rows": 24,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": true,
+      "unreadCount": 1,
+      "updatedAt": "2026-12-08T02:58:30.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    },
+    {
+      "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+      "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+      "windowId": "window:019af8a0-1101-7000-8000-000000000001",
+      "sessionLabel": "rex-app",
+      "windowLabel": "Agents",
+      "title": "Android ANSI VT Parser",
+      "agent": "codex",
+      "agentApp": "codex",
+      "state": "working",
+      "blockedKind": null,
+      "progress": 68,
+      "lastWords": "Wiring soft-wrap line flags and truecolor SGR 38;2 spans in VtCanvas.kt…",
+      "cwd": "/Users/dev/Developer/proj/rex-app",
+      "repo": "rex-app",
+      "branch": "feat/vt-canvas",
+      "dirty": true,
+      "diffAdded": 318,
+      "diffRemoved": 19,
+      "ports": [],
+      "hasTranscript": true,
+      "transcriptProfile": "~/.codex",
+      "voiceAttached": false,
+      "lastExit": null,
+      "mode2004": true,
+      "cols": 110,
+      "rows": 42,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": false,
+      "unreadCount": 0,
+      "updatedAt": "2026-12-08T02:59:55.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    },
+    {
+      "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+      "sessionId": "session:019af8a0-1002-7000-8000-000000000002",
+      "windowId": "window:019af8a0-1201-7000-8000-000000000001",
+      "sessionLabel": "bosun-voice",
+      "windowLabel": "Realtime",
+      "title": "Gate 2 Typing Race Harness",
+      "agent": "claude",
+      "agentApp": "claude-code",
+      "state": "working",
+      "blockedKind": null,
+      "progress": 42,
+      "lastWords": "Measuring persistent Unix socket look-to-write latency (p50 0.6 ms over 200 trials)…",
+      "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+      "repo": "bosun",
+      "branch": "feat/rex-adapter",
+      "dirty": true,
+      "diffAdded": 86,
+      "diffRemoved": 41,
+      "ports": [],
+      "hasTranscript": true,
+      "transcriptProfile": "~/.claude-work",
+      "voiceAttached": false,
+      "lastExit": null,
+      "mode2004": true,
+      "cols": 100,
+      "rows": 21,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": false,
+      "unreadCount": 0,
+      "updatedAt": "2026-12-08T02:59:34.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    },
+    {
+      "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+      "sessionId": "session:019af8a0-1003-7000-8000-000000000003",
+      "windowId": "window:019af8a0-1301-7000-8000-000000000001",
+      "sessionLabel": "cockpit-ops",
+      "windowLabel": "Swarm",
+      "title": "Nightly Repo Health Swarm",
+      "agent": "agy",
+      "agentApp": "antigravity",
+      "state": "done",
+      "blockedKind": null,
+      "progress": 100,
+      "lastWords": "All 4 checks green: 0 stale tentacles, LaunchAgents healthy, codestyle clean, backups verified.",
+      "cwd": "/Users/dev/Developer/proj/cockpit",
+      "repo": "cockpit",
+      "branch": "main",
+      "dirty": false,
+      "diffAdded": 0,
+      "diffRemoved": 0,
+      "ports": [],
+      "hasTranscript": true,
+      "transcriptProfile": "~/.gemini",
+      "voiceAttached": false,
+      "lastExit": 0,
+      "mode2004": true,
+      "cols": 160,
+      "rows": 46,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": true,
+      "unreadCount": 2,
+      "updatedAt": "2026-12-08T02:54:10.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    },
+    {
+      "blockId": "block:019af8a0-2003-7000-8000-000000000003",
+      "sessionId": "session:019af8a0-1001-7000-8000-000000000001",
+      "windowId": "window:019af8a0-1102-7000-8000-000000000002",
+      "sessionLabel": "rex-app",
+      "windowLabel": "Servers",
+      "title": "Web & Bridge Servers",
+      "agent": "shell",
+      "agentApp": "bun",
+      "state": "idle",
+      "blockedKind": null,
+      "progress": null,
+      "lastWords": "Listening on 127.0.0.1:7460 (rex-bridge) and 127.0.0.1:3000 (docs preview)",
+      "cwd": "/Users/dev/Developer/proj/rex-app",
+      "repo": "rex-app",
+      "branch": "main",
+      "dirty": false,
+      "diffAdded": 0,
+      "diffRemoved": 0,
+      "ports": [3000, 7460],
+      "hasTranscript": false,
+      "transcriptProfile": null,
+      "voiceAttached": false,
+      "lastExit": null,
+      "mode2004": true,
+      "cols": 140,
+      "rows": 28,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": false,
+      "unreadCount": 0,
+      "updatedAt": "2026-12-08T02:41:00.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    },
+    {
+      "blockId": "block:019af8a0-2007-7000-8000-000000000007",
+      "sessionId": "session:019af8a0-1002-7000-8000-000000000002",
+      "windowId": "window:019af8a0-1201-7000-8000-000000000001",
+      "sessionLabel": "bosun-voice",
+      "windowLabel": "Realtime",
+      "title": "zsh · bosun worktree",
+      "agent": "shell",
+      "agentApp": "zsh",
+      "state": "idle",
+      "blockedKind": null,
+      "progress": null,
+      "lastWords": "dev@my-mac rex-adapter %",
+      "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter",
+      "repo": "bosun",
+      "branch": "feat/rex-adapter",
+      "dirty": false,
+      "diffAdded": 0,
+      "diffRemoved": 0,
+      "ports": [],
+      "hasTranscript": false,
+      "transcriptProfile": null,
+      "voiceAttached": false,
+      "lastExit": 0,
+      "mode2004": false,
+      "cols": 100,
+      "rows": 21,
+      "ownerClientId": "client:019af8a0-9001-7000-8000-000000000001",
+      "pinned": false,
+      "muted": false,
+      "unread": false,
+      "unreadCount": 0,
+      "updatedAt": "2026-12-08T02:18:45.000Z",
+      "elevatedChildStatus": false,
+      "flavor": "terminal",
+      "prompt": null
+    }
+  ],
+  "voice": {
+    "place": "off",
+    "app": true,
+    "appBusy": false,
+    "daemon": true,
+    "call": "closed",
+    "audio": "mac",
+    "other": null,
+    "transition": null,
+    "helper": false,
+    "active": "",
+    "error": null,
+    "mode": "operator",
+    "attachedBlockId": "block:019af8a0-2005-7000-8000-000000000005",
+    "attachedSessionId": "session:019af8a0-1002-7000-8000-000000000002",
+    "room": "bosun",
+    "livekitUrl": "wss://my-mac.example.ts.net:8495"
+  },
+  "voiceCaptions": [
+    {
+      "id": "seg:demo-1",
+      "role": "user",
+      "text": "Hey Bosun, which panes need me right now?",
+      "closed": true,
+      "at": "2026-12-08T02:59:20.000Z",
+      "blockId": null
+    },
+    {
+      "id": "seg:demo-2",
+      "role": "assistant",
+      "text": "Two agents are waiting: Bridge WS wants permission to run bun test, and LiveKit Handover asked about the two-second rejoin window. Gradle build also exited with one compile error.",
+      "closed": true,
+      "at": "2026-12-08T02:59:24.000Z",
+      "blockId": null
+    }
+  ],
+  "blockDetails": {
+    "block:019af8a0-2001-7000-8000-000000000001": {
+      "process": {
+        "lastExit": null,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 41001,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 41112,
+          "name": "2.1.339",
+          "argv0": "claude",
+          "path": "/Users/dev/.local/share/claude/versions/2.1.339",
+          "cwd": "/Users/dev/Developer/proj/rex-app"
+        },
+        "ancestors": [
+          {
+            "pid": 41001,
+            "name": "login",
+            "argv0": "login",
+            "path": "/usr/bin/login",
+            "cwd": "/Users/dev"
+          },
+          {
+            "pid": 41009,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/proj/rex-app"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "working",
+          "kind": null,
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": null,
+          "message": "Editing bridge/src/send.ts",
+          "updatedAt": "2026-12-08T02:59:22.000Z",
+          "ownerPid": 41112,
+          "ownerName": "2.1.339",
+          "stale": false,
+          "elevated": false
+        },
+        {
+          "id": null,
+          "state": "blocked",
+          "kind": "permission",
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": null,
+          "message": "Waiting for Bash approval",
+          "updatedAt": "2026-12-08T02:59:48.000Z",
+          "ownerPid": 41112,
+          "ownerName": "2.1.339",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": true,
+        "mouseTracking": false,
+        "kittyKeyboard": true
+      },
+      "size": {
+        "cols": 118,
+        "rows": 42,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2005-7000-8000-000000000005": {
+      "process": {
+        "lastExit": null,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 42010,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 42155,
+          "name": "2.1.339",
+          "argv0": "claude",
+          "path": "/Users/dev/.local/share/claude/versions/2.1.339",
+          "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter"
+        },
+        "ancestors": [
+          {
+            "pid": 42018,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": "subagent-old-99",
+          "state": "working",
+          "kind": null,
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": 50,
+          "message": "Stale child record from exited process",
+          "updatedAt": "2026-12-08T02:40:00.000Z",
+          "ownerPid": 39812,
+          "ownerName": "node",
+          "stale": true,
+          "elevated": false
+        },
+        {
+          "id": null,
+          "state": "idle",
+          "kind": null,
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": null,
+          "message": "Root awaiting child question",
+          "updatedAt": "2026-12-08T02:59:10.000Z",
+          "ownerPid": 42155,
+          "ownerName": "2.1.339",
+          "stale": false,
+          "elevated": false
+        },
+        {
+          "id": "subagent-watchdog-1",
+          "state": "blocked",
+          "kind": "question",
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": null,
+          "message": "Elevated active blocked child over idle root",
+          "updatedAt": "2026-12-08T02:59:12.000Z",
+          "ownerPid": 42155,
+          "ownerName": "2.1.339",
+          "stale": false,
+          "elevated": true
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": true,
+        "mouseTracking": false,
+        "kittyKeyboard": true
+      },
+      "size": {
+        "cols": 124,
+        "rows": 44,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2004-7000-8000-000000000004": {
+      "process": {
+        "lastExit": 1,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 41300,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 41308,
+          "name": "zsh",
+          "argv0": "-zsh",
+          "path": "/bin/zsh",
+          "cwd": "/Users/dev/Developer/proj/rex-app/android"
+        },
+        "ancestors": []
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "error",
+          "kind": null,
+          "app": "gradle",
+          "effectiveApp": "gradle",
+          "progress": null,
+          "message": "compileDebugKotlin failed (exit 1)",
+          "updatedAt": "2026-12-08T02:58:30.000Z",
+          "ownerPid": 41308,
+          "ownerName": "zsh",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": false,
+        "mouseTracking": false,
+        "kittyKeyboard": false
+      },
+      "size": {
+        "cols": 140,
+        "rows": 24,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2002-7000-8000-000000000002": {
+      "process": {
+        "lastExit": null,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 41140,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 41188,
+          "name": "codex",
+          "argv0": "codex",
+          "path": "/Users/dev/.local/bin/codex",
+          "cwd": "/Users/dev/Developer/proj/rex-app"
+        },
+        "ancestors": [
+          {
+            "pid": 41145,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/proj/rex-app"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "working",
+          "kind": null,
+          "app": "codex",
+          "effectiveApp": "codex",
+          "progress": 68,
+          "message": "Implementing VtCanvas.kt soft-wrap & truecolor",
+          "updatedAt": "2026-12-08T02:59:55.000Z",
+          "ownerPid": 41188,
+          "ownerName": "codex",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": true,
+        "mouseTracking": false,
+        "kittyKeyboard": true
+      },
+      "size": {
+        "cols": 110,
+        "rows": 42,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2006-7000-8000-000000000006": {
+      "process": {
+        "lastExit": null,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 42200,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 42241,
+          "name": "2.1.339",
+          "argv0": "claude",
+          "path": "/Users/dev/.local/share/claude/versions/2.1.339",
+          "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter"
+        },
+        "ancestors": [
+          {
+            "pid": 42206,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "working",
+          "kind": null,
+          "app": "claude-code",
+          "effectiveApp": "claude-code",
+          "progress": 42,
+          "message": "Running Gate 2 typing-race benchmark (84/200)",
+          "updatedAt": "2026-12-08T02:59:34.000Z",
+          "ownerPid": 42241,
+          "ownerName": "2.1.339",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": true,
+        "mouseTracking": false,
+        "kittyKeyboard": true
+      },
+      "size": {
+        "cols": 100,
+        "rows": 21,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2008-7000-8000-000000000008": {
+      "process": {
+        "lastExit": 0,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 43001,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 43055,
+          "name": "agy",
+          "argv0": "agy",
+          "path": "/Users/dev/.local/bin/agy",
+          "cwd": "/Users/dev/Developer/proj/cockpit"
+        },
+        "ancestors": [
+          {
+            "pid": 43008,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/proj/cockpit"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "working",
+          "kind": null,
+          "app": "antigravity",
+          "effectiveApp": "antigravity",
+          "progress": 75,
+          "message": "Running 4 swarm checks",
+          "updatedAt": "2026-12-08T02:52:40.000Z",
+          "ownerPid": 43055,
+          "ownerName": "agy",
+          "stale": false,
+          "elevated": false
+        },
+        {
+          "id": null,
+          "state": "done",
+          "kind": null,
+          "app": "antigravity",
+          "effectiveApp": "antigravity",
+          "progress": 100,
+          "message": "All 4 repo health checks passed",
+          "updatedAt": "2026-12-08T02:54:10.000Z",
+          "ownerPid": 43055,
+          "ownerName": "agy",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": true,
+        "mouseTracking": false,
+        "kittyKeyboard": false
+      },
+      "size": {
+        "cols": 160,
+        "rows": 46,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2003-7000-8000-000000000003": {
+      "process": {
+        "lastExit": null,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 41200,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 41219,
+          "name": "bun",
+          "argv0": "bun",
+          "path": "/Users/dev/.local/bin/bun",
+          "cwd": "/Users/dev/Developer/proj/rex-app"
+        },
+        "ancestors": [
+          {
+            "pid": 41202,
+            "name": "zsh",
+            "argv0": "-zsh",
+            "path": "/bin/zsh",
+            "cwd": "/Users/dev/Developer/proj/rex-app"
+          }
+        ]
+      },
+      "oscHistory": [
+        {
+          "id": null,
+          "state": "idle",
+          "kind": null,
+          "app": "bun",
+          "effectiveApp": "bun",
+          "progress": null,
+          "message": "Dev servers ready",
+          "updatedAt": "2026-12-08T02:41:00.000Z",
+          "ownerPid": 41219,
+          "ownerName": "bun",
+          "stale": false,
+          "elevated": false
+        }
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protocol": "tcp",
+          "address": "127.0.0.1",
+          "pid": 41204,
+          "processName": "bun",
+          "url": "http://my-mac.example.ts.net:3000"
+        },
+        {
+          "port": 7460,
+          "protocol": "tcp",
+          "address": "127.0.0.1",
+          "pid": 41219,
+          "processName": "rex-bridge",
+          "url": "https://my-mac.example.ts.net:8460"
+        }
+      ],
+      "modes": {
+        "bracketedPaste2004": true,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": false,
+        "mouseTracking": false,
+        "kittyKeyboard": false
+      },
+      "size": {
+        "cols": 140,
+        "rows": 28,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    },
+    "block:019af8a0-2007-7000-8000-000000000007": {
+      "process": {
+        "lastExit": 0,
+        "home": "/Users/dev",
+        "child": {
+          "pid": 42300,
+          "name": "login",
+          "argv0": "login",
+          "path": "/usr/bin/login",
+          "cwd": "/Users/dev"
+        },
+        "foreground": {
+          "pid": 42305,
+          "name": "zsh",
+          "argv0": "-zsh",
+          "path": "/bin/zsh",
+          "cwd": "/Users/dev/Developer/worktrees/bosun/rex-adapter"
+        },
+        "ancestors": []
+      },
+      "oscHistory": [],
+      "ports": [],
+      "modes": {
+        "bracketedPaste2004": false,
+        "altScreen": false,
+        "applicationCursor": false,
+        "focusEvents": false,
+        "mouseTracking": false,
+        "kittyKeyboard": false
+      },
+      "size": {
+        "cols": 100,
+        "rows": 21,
+        "cellWidthPx": 7,
+        "cellHeightPx": 14
+      }
+    }
+  }
+}

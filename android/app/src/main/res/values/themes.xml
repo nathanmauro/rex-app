@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Rex" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/rex_splash_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <color name="rex_splash_bg">#0F0F11</color>
+</resources>

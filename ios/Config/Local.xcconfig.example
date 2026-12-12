@@ -1,0 +1,9 @@
+// Copy to ios/Config/Local.xcconfig (gitignored). Every key is optional.
+
+// Apple Development team for device builds and stable signing.
+DEVELOPMENT_TEAM = YOURTEAMID
+
+// Host defaults surfaced to the app through Info.plist. `//` starts an xcconfig comment, so write
+// the scheme separator as `:/$()/`.
+REX_DEFAULT_BRIDGE_URL = https:/$()/my-mac.example.ts.net:8460
+REX_DEFAULT_DIRECT_REX_URL = https:/$()/my-mac-rex.example.ts.net

@@ -1,0 +1,17 @@
+{
+  "name": "rex-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Bun companion daemon implementing rex-bridge.v1 for rex-app.",
+  "bin": {
+    "rex-bridge": "./bin/rex-bridge"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "demo": "bun run src/index.ts --demo --port 7460",
+    "demo:tick": "bun run src/index.ts --demo --demo-tick --port 7460",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit"
+  }
+}
