@@ -32,6 +32,16 @@ Rough or unverified:
 - Bosun voice depends on a separate voice service that is not part of this repository.
 - Docs in `docs/` describe intent as much as the current state; the code and tests are the truth.
 
+## At the terminal
+
+[Herd](https://github.com/nathanmauro/herd) gives you a command-line view of the same Rex and
+Herdr sessions. Try `herd overview` on the Mac. The apps talk to their bridge directly, so
+you can use either project on its own.
+
+[Salvo](https://github.com/nathanmauro/salvo) maps those sessions as a solar system.
+The [Agent Field Manual](https://github.com/nathanmauro/agent-field-manual) covers the
+workflows behind the tools, including how I route requests between sessions.
+
 ## Layout
 
 ```text
