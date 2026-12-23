@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rex</string>
+    <string name="voice_channel_name">Rex Voice</string>
+    <string name="voice_channel_desc">Active Bosun full-duplex voice session controls</string>
+    <string name="bosun_tile_label">Bosun</string>
+    <string name="watch_prompts_channel_name">Waiting prompts</string>
+    <string name="watch_prompts_channel_desc">An agent is asking something; answer from the notification</string>
+    <string name="watch_quiet_channel_name">Waiting prompts while Rex is open</string>
+    <string name="watch_quiet_channel_desc">Prompts that arrive while Rex is on screen, without a sound</string>
+    <string name="watch_status_channel_name">Prompt watch</string>
+    <string name="watch_status_channel_desc">Keeps the link to the bridge that finds waiting prompts</string>
+</resources>

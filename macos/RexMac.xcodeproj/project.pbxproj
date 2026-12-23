@@ -1,0 +1,468 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B20000010000000000000001 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = P20000020000000000000001 /* SwiftTerm */; };
+		B20000020000000000000001 /* RexCore in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000001 /* RexCore */; };
+		B20000020000000000000002 /* RexCoreUI in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000002 /* RexCoreUI */; };
+		B20000020000000000000003 /* RexVoice in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000003 /* RexVoice */; };
+		B20000020000000000000004 /* RexWire in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000004 /* RexWire */; };
+		B20000020000000000000005 /* RexTerminalKit in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000005 /* RexTerminalKit */; };
+		B20000020000000000000006 /* RexFixtures in Frameworks */ = {isa = PBXBuildFile; productRef = P20000040000000000000006 /* RexFixtures */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C20000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = R20000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A20000010000000000000001;
+			remoteInfo = RexMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F20000010000000000000001 /* RexMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RexMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F20000020000000000000001 /* RexMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RexMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F20000030000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = RexMac/Resources/Base.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E20000010000000000000001 /* Exceptions for "RexMac" folder in "RexMac" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				RexMac.entitlements,
+				Resources/Base.xcconfig,
+			);
+			target = A20000010000000000000001 /* RexMac */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		S20000010000000000000001 /* RexMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E20000010000000000000001 /* Exceptions for "RexMac" folder in "RexMac" target */,
+			);
+			path = RexMac;
+			sourceTree = "<group>";
+		};
+		S20000020000000000000001 /* RexMacTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RexMacTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D20000010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B20000010000000000000001 /* SwiftTerm in Frameworks */,
+				B20000020000000000000001 /* RexCore in Frameworks */,
+				B20000020000000000000002 /* RexCoreUI in Frameworks */,
+				B20000020000000000000003 /* RexVoice in Frameworks */,
+				B20000020000000000000004 /* RexWire in Frameworks */,
+				B20000020000000000000005 /* RexTerminalKit in Frameworks */,
+				B20000020000000000000006 /* RexFixtures in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D20000020000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G20000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				F20000030000000000000001 /* Base.xcconfig */,
+				S20000010000000000000001 /* RexMac */,
+				S20000020000000000000001 /* RexMacTests */,
+				G20000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G20000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F20000010000000000000001 /* RexMac.app */,
+				F20000020000000000000001 /* RexMacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A20000010000000000000001 /* RexMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L20000010000000000000001 /* Build configuration list for PBXNativeTarget "RexMac" */;
+			buildPhases = (
+				D20000010000000000000001 /* Sources */,
+				D20000010000000000000002 /* Frameworks */,
+				D20000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				S20000010000000000000001 /* RexMac */,
+			);
+			name = RexMac;
+			packageProductDependencies = (
+				P20000020000000000000001 /* SwiftTerm */,
+				P20000040000000000000001 /* RexCore */,
+				P20000040000000000000002 /* RexCoreUI */,
+				P20000040000000000000003 /* RexVoice */,
+				P20000040000000000000004 /* RexWire */,
+				P20000040000000000000005 /* RexTerminalKit */,
+				P20000040000000000000006 /* RexFixtures */,
+			);
+			productName = RexMac;
+			productReference = F20000010000000000000001 /* RexMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A20000020000000000000001 /* RexMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L20000020000000000000001 /* Build configuration list for PBXNativeTarget "RexMacTests" */;
+			buildPhases = (
+				D20000020000000000000001 /* Sources */,
+				D20000020000000000000002 /* Frameworks */,
+				D20000020000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T20000010000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				S20000020000000000000001 /* RexMacTests */,
+			);
+			name = RexMacTests;
+			productName = RexMacTests;
+			productReference = F20000020000000000000001 /* RexMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		R20000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A20000010000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					A20000020000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A20000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = L20000000000000000000001 /* Build configuration list for PBXProject "RexMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G20000010000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				P20000010000000000000001 /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+				P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = G20000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A20000010000000000000001 /* RexMac */,
+				A20000020000000000000001 /* RexMacTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D20000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D20000020000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D20000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D20000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		T20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A20000010000000000000001 /* RexMac */;
+			targetProxy = C20000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		X20000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F20000030000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		X20000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F20000030000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		X20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RexMac/RexMac.entitlements;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RexMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		X20000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RexMac/RexMac.entitlements;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RexMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		X20000020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RexMac.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RexMac";
+			};
+			name = Debug;
+		};
+		X20000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RexMac.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RexMac";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L20000000000000000000001 /* Build configuration list for PBXProject "RexMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X20000000000000000000001 /* Debug */,
+				X20000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L20000010000000000000001 /* Build configuration list for PBXNativeTarget "RexMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X20000010000000000000001 /* Debug */,
+				X20000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L20000020000000000000001 /* Build configuration list for PBXNativeTarget "RexMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X20000020000000000000001 /* Debug */,
+				X20000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../shared/RexCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		P20000010000000000000001 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm";
+			requirement = {
+				kind = exactVersion;
+				version = 1.21.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P20000020000000000000001 /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000010000000000000001 /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+		P20000040000000000000001 /* RexCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexCore;
+		};
+		P20000040000000000000002 /* RexCoreUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexCoreUI;
+		};
+		P20000040000000000000003 /* RexVoice */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexVoice;
+		};
+		P20000040000000000000004 /* RexWire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexWire;
+		};
+		P20000040000000000000005 /* RexTerminalKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexTerminalKit;
+		};
+		P20000040000000000000006 /* RexFixtures */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P20000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexFixtures;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = R20000010000000000000001 /* Project object */;
+}

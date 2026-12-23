@@ -1,0 +1,46 @@
+{
+  "description": "How an uploaded file's path is written into the composer draft. iOS and Android must produce the same token: the path with a backslash before every character a shell or agent prompt would split on, the way a terminal escapes a dragged-in file.",
+  "escaped": " \t\\'\"()&;$`|<>*?!",
+  "vectors": [
+    {
+      "name": "plain herdr path is unchanged",
+      "path": "/Users/n/.local/state/herdr-core/s1/files/t1/shot.png",
+      "token": "/Users/n/.local/state/herdr-core/s1/files/t1/shot.png"
+    },
+    {
+      "name": "spaces and parentheses",
+      "path": "/Users/n/Library/Application Support/rex/block-files/b1/My File (1).png",
+      "token": "/Users/n/Library/Application\\ Support/rex/block-files/b1/My\\ File\\ \\(1\\).png"
+    },
+    {
+      "name": "quotes",
+      "path": "/p/it's \"final\".pdf",
+      "token": "/p/it\\'s\\ \\\"final\\\".pdf"
+    },
+    {
+      "name": "shell operators",
+      "path": "/p/a&b;c|d<e>f.txt",
+      "token": "/p/a\\&b\\;c\\|d\\<e\\>f.txt"
+    },
+    {
+      "name": "expansion characters",
+      "path": "/p/$HOME`id`*?!.txt",
+      "token": "/p/\\$HOME\\`id\\`\\*\\?\\!.txt"
+    },
+    {
+      "name": "backslash and tab",
+      "path": "/p/a\\b\tc.txt",
+      "token": "/p/a\\\\b\\\tc.txt"
+    },
+    {
+      "name": "non-ASCII is left alone",
+      "path": "/p/café-日本語-📎.png",
+      "token": "/p/café-日本語-📎.png"
+    },
+    {
+      "name": "a space is escaped even when a combining mark follows it",
+      "path": "/p/a \u0301b.png",
+      "token": "/p/a\\ \u0301b.png"
+    }
+  ]
+}

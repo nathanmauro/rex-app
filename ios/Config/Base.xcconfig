@@ -1,0 +1,9 @@
+// Shared settings for every configuration of ios/RexApp.xcodeproj. Personal values (signing team,
+// default host URLs) belong in the gitignored ios/Config/Local.xcconfig; copy
+// Local.xcconfig.example to start one. Without it the app builds unsigned for the simulator and
+// asks for a bridge URL in Settings.
+DEVELOPMENT_TEAM =
+REX_DEFAULT_BRIDGE_URL =
+REX_DEFAULT_DIRECT_REX_URL =
+
+#include? "Local.xcconfig"

@@ -1,0 +1,291 @@
+{
+  "protocolVersion": "rex-bridge.v1",
+  "byBlockId": {
+    "block:019af8a0-2001-7000-8000-000000000001": {
+      "ok": true,
+      "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+      "source": "claude",
+      "profilePath": "~/.claude",
+      "sessionFile": "~/.claude/projects/-Users-dev-Developer-proj-rex-app/019af8a0-c001.jsonl",
+      "hasMore": false,
+      "nextCursor": null,
+      "totalTurns": 4,
+      "turns": [
+        {
+          "turnId": "turn:2001-01",
+          "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+          "role": "user",
+          "text": "Implement guarded send in `bridge/src/send.ts`. Check DEC mode 2004 before multi-line paste, do a color-aware draft check so Claude's grey placeholder doesn't trigger `input_busy`, and persist idempotency keys on disk.",
+          "timestamp": "2026-12-08T02:55:10.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2001-02",
+          "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+          "role": "assistant",
+          "text": "Reading the Rex rev-37 protocol contract and wiring the 4-stage guard pipeline:\n\n1. Disk-backed idempotency store (`bridge/.state/idempotency.json`, atomic temp-rename).\n2. Active prompt guard returning `409 agent_blocked`.\n3. `com.superlogical.terminal.modes` check rejecting unguarded `\\n` with `409 mode_2004_off`.\n4. Color-aware composer inspection ignoring SGR dim (`\\x1b[2m`) and grey (`38;5;240..248`) placeholder text before sending an atomic `com.superlogical.terminal.input` frame.",
+          "timestamp": "2026-12-08T02:56:42.000Z",
+          "streaming": false,
+          "model": "claude-opus-4-6",
+          "tools": [
+            {
+              "toolId": "tool:2001-a",
+              "name": "Read",
+              "summary": "docs/protocol.md",
+              "status": "ok",
+              "outputPreview": "Loaded SendRequest / SendResponse and error code tables."
+            },
+            {
+              "toolId": "tool:2001-b",
+              "name": "Edit",
+              "summary": "bridge/src/send.ts (+114 / -22)",
+              "status": "ok",
+              "outputPreview": "Added checkDraftColorAware(), assertMode2004(), and IdempotencyStore."
+            },
+            {
+              "toolId": "tool:2001-c",
+              "name": "Edit",
+              "summary": "bridge/src/prompt-verifier.ts (+28 / -6)",
+              "status": "ok",
+              "outputPreview": "Enforced 300ms arming wait and post-key screen fingerprint poll."
+            }
+          ],
+          "durationMs": 9240
+        },
+        {
+          "turnId": "turn:2001-03",
+          "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+          "role": "user",
+          "text": "Make sure duplicate idempotency keys with an identical payload return `200` (`status: \"deduped\"`), and a mismatched payload returns `409 duplicate_idempotency_key`.",
+          "timestamp": "2026-12-08T02:58:04.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2001-04",
+          "blockId": "block:019af8a0-2001-7000-8000-000000000001",
+          "role": "assistant",
+          "text": "Done — stored the SHA-256 digest of `{ blockId, text, submit }` alongside each claim record:\n\n```ts\nif (existing.digest !== digest) {\n  return apiError(409, 'duplicate_idempotency_key', 'Key reused with different payload.');\n}\nreturn jsonOk({ ...existing.response, status: 'deduped' });\n```\n\nReady to run `bridge/src/send.test.ts` against an isolated scratch Unix socket — waiting for Bash approval.",
+          "timestamp": "2026-12-08T02:59:48.000Z",
+          "streaming": false,
+          "model": "claude-opus-4-6",
+          "tools": [
+            {
+              "toolId": "tool:2001-d",
+              "name": "Bash",
+              "summary": "bun test bridge/src/send.test.ts --bail --timeout 15000",
+              "status": "blocked",
+              "outputPreview": null
+            }
+          ],
+          "durationMs": 3410
+        }
+      ]
+    },
+    "block:019af8a0-2005-7000-8000-000000000005": {
+      "ok": true,
+      "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+      "source": "claude",
+      "profilePath": "~/.claude",
+      "sessionFile": "~/.claude/projects/-Users-dev-Developer-worktrees-bosun-rex-adapter/019af8a0-c005.jsonl",
+      "hasMore": false,
+      "nextCursor": null,
+      "totalTurns": 3,
+      "turns": [
+        {
+          "turnId": "turn:2005-01",
+          "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+          "role": "user",
+          "text": "[bosun voice #41] Audit the LiveKit reconnect watchdog for Wi-Fi to 5G handover on Tailscale.",
+          "timestamp": "2026-12-08T02:54:00.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2005-02",
+          "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+          "role": "assistant",
+          "text": "Checked `BosunCallService.kt` and `livekit-server` ICE logs. Because `bosun-livekit` has no TURN relay, Tailscale Wi-Fi → cellular shifts can freeze inbound RTP packets silently for 5–27 seconds while signaling still reads `CONNECTED`.\n\nBackoff MUST reset only once inbound media bytes advance, and `AudioSwitchHandler` must stay singular across recreated `Room` objects so Bluetooth HFP stays locked.",
+          "timestamp": "2026-12-08T02:57:30.000Z",
+          "streaming": false,
+          "model": "claude-opus-4-6",
+          "tools": [
+            {
+              "toolId": "tool:2005-a",
+              "name": "Grep",
+              "summary": "rejoin|AudioSwitch in android/src",
+              "status": "ok",
+              "outputPreview": "14 matches across CallService.kt and CallAudio.kt."
+            },
+            {
+              "toolId": "tool:2005-b",
+              "name": "Edit",
+              "summary": "src/attach/rex.mjs (+86 / -41)",
+              "status": "ok",
+              "outputPreview": "Added per-direction byte watchdog metrics."
+            }
+          ],
+          "durationMs": 7120
+        },
+        {
+          "turnId": "turn:2005-03",
+          "blockId": "block:019af8a0-2005-7000-8000-000000000005",
+          "role": "assistant",
+          "text": "One quick policy call before locking the timer constant: when Wi-Fi drops mid-turn on Tailscale, should the watchdog trigger an immediate make-before-break rejoin at **2 seconds** (recommended, matches Pixel field runs), **5 seconds**, or wait for the OS link event?",
+          "timestamp": "2026-12-08T02:59:12.000Z",
+          "streaming": false,
+          "model": "claude-opus-4-6",
+          "tools": [],
+          "durationMs": 1840
+        }
+      ]
+    },
+    "block:019af8a0-2002-7000-8000-000000000002": {
+      "ok": true,
+      "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+      "source": "codex",
+      "profilePath": "~/.codex",
+      "sessionFile": "~/.codex/sessions/2026/12/08/rollout-019af8a0-2002.jsonl",
+      "hasMore": false,
+      "nextCursor": null,
+      "totalTurns": 2,
+      "turns": [
+        {
+          "turnId": "turn:2002-01",
+          "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+          "role": "user",
+          "text": "Build the native Jetpack Compose ANSI VT parser and scrollback renderer with zero WebView. Support 16/256/24-bit color, soft-wrap tracking, and pinch font zoom (8–20 sp).",
+          "timestamp": "2026-12-08T02:52:00.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2002-02",
+          "blockId": "block:019af8a0-2002-7000-8000-000000000002",
+          "role": "assistant",
+          "text": "Ring buffer (`10,000` lines) and CSI parser (`SGR`, `CUP`, `ED`, `EL`, `DECSTBM`) are implemented. Wiring soft-wrap line flags (`isSoftWrapped`) into `VtGrid.kt` now to fix the Gradle compile error in the Servers window and adding `reset(preserveScroll = false)` guard so programmatic snapshot replays never flip `isUserScrolling`.",
+          "timestamp": "2026-12-08T02:59:55.000Z",
+          "streaming": true,
+          "model": "gpt-5.3-codex",
+          "tools": [
+            {
+              "toolId": "tool:2002-a",
+              "name": "Edit",
+              "summary": "android/app/src/main/java/dev/nathan/rex/vt/VtParser.kt",
+              "status": "ok",
+              "outputPreview": "Parsed 16, 256, and 24-bit truecolor sequences."
+            },
+            {
+              "toolId": "tool:2002-b",
+              "name": "Edit",
+              "summary": "android/app/src/main/java/dev/nathan/rex/vt/VtGrid.kt",
+              "status": "running",
+              "outputPreview": null
+            }
+          ],
+          "durationMs": null
+        }
+      ]
+    },
+    "block:019af8a0-2006-7000-8000-000000000006": {
+      "ok": true,
+      "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+      "source": "claude",
+      "profilePath": "~/.claude-work",
+      "sessionFile": "~/.claude-work/projects/-Users-dev-Developer-worktrees-bosun-rex-adapter/019af8a0-c006.jsonl",
+      "hasMore": false,
+      "nextCursor": null,
+      "totalTurns": 2,
+      "turns": [
+        {
+          "turnId": "turn:2006-01",
+          "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+          "role": "user",
+          "text": "Re-run Gate 2 Check 1 using a persistent `rex.control.v1` Unix socket instead of spawning `rex` CLI processes.",
+          "timestamp": "2026-12-08T02:56:15.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2006-02",
+          "blockId": "block:019af8a0-2006-7000-8000-000000000006",
+          "role": "assistant",
+          "text": "Running 200 concurrent keystroke trials on a scratch Rex server (84/200 complete). Persistent socket cut the look-to-write window from **70–110 ms** down to **0.6 ms p50 / 1.4 ms p99** — zero merged sends so far.",
+          "timestamp": "2026-12-08T02:59:34.000Z",
+          "streaming": true,
+          "model": "claude-sonnet-4-6",
+          "tools": [
+            {
+              "toolId": "tool:2006-a",
+              "name": "Bash",
+              "summary": "node research/rex-gate2/bench-socket.mjs --trials 200",
+              "status": "running",
+              "outputPreview": "84/200 passed | p50=0.6ms p99=1.4ms | collisions=0"
+            }
+          ],
+          "durationMs": null
+        }
+      ]
+    },
+    "block:019af8a0-2008-7000-8000-000000000008": {
+      "ok": true,
+      "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+      "source": "agy",
+      "profilePath": "~/.gemini",
+      "sessionFile": "~/.gemini/antigravity-cli/brain/019af8a0-2008/transcript.jsonl",
+      "hasMore": false,
+      "nextCursor": null,
+      "totalTurns": 2,
+      "turns": [
+        {
+          "turnId": "turn:2008-01",
+          "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+          "role": "user",
+          "text": "Run the nightly cockpit repo health swarm across tentacles, LaunchAgents, codestyle hooks, and Black Box backups.",
+          "timestamp": "2026-12-08T02:50:00.000Z",
+          "streaming": false,
+          "model": null,
+          "tools": [],
+          "durationMs": null
+        },
+        {
+          "turnId": "turn:2008-02",
+          "blockId": "block:019af8a0-2008-7000-8000-000000000008",
+          "role": "assistant",
+          "text": "All 4 checks are green:\n\n- **Open tentacles:** 0 stale broadcasts (`cockpit-open-tentacles` clean)\n- **LaunchAgents:** `bosun-livekit`, `bosun-realtime`, `herdr-phone`, and `sba-agentic` all healthy\n- **Codestyle hooks:** verified across Claude, Codex, and Antigravity configs\n- **Backups:** SQLite snapshot verified (`sha256` match, 1.6 TiB free on disk)",
+          "timestamp": "2026-12-08T02:54:10.000Z",
+          "streaming": false,
+          "model": "gemini-4-neon",
+          "tools": [
+            {
+              "toolId": "tool:2008-a",
+              "name": "Bash",
+              "summary": "cockpit-open-tentacles --json",
+              "status": "ok",
+              "outputPreview": "{\"stale\":0,\"active\":1}"
+            },
+            {
+              "toolId": "tool:2008-b",
+              "name": "Bash",
+              "summary": "cockpit-svc ls",
+              "status": "ok",
+              "outputPreview": "4/4 managed services running."
+            }
+          ],
+          "durationMs": 24800
+        }
+      ]
+    }
+  }
+}

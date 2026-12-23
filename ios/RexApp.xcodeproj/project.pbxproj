@@ -1,0 +1,560 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000010000000000000001 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = P10000020000000000000001 /* LiveKit */; };
+		B10000020000000000000001 /* RexCore in Frameworks */ = {isa = PBXBuildFile; productRef = P10000040000000000000001 /* RexCore */; };
+		B10000020000000000000002 /* RexCoreUI in Frameworks */ = {isa = PBXBuildFile; productRef = P10000040000000000000002 /* RexCoreUI */; };
+		B10000020000000000000003 /* RexVoice in Frameworks */ = {isa = PBXBuildFile; productRef = P10000040000000000000003 /* RexVoice */; };
+		B10000020000000000000004 /* RexFixtures in Frameworks */ = {isa = PBXBuildFile; productRef = P10000040000000000000004 /* RexFixtures */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = R10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000010000000000000001;
+			remoteInfo = RexApp;
+		};
+		C10000030000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = R10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000010000000000000001;
+			remoteInfo = RexApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F10000010000000000000001 /* RexApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RexApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000020000000000000001 /* RexAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RexAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000030000000000000001 /* RexAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RexAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000040000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E10000010000000000000001 /* Exceptions for "RexApp" folder in "RexApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A10000010000000000000001 /* RexApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		S10000010000000000000001 /* RexApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E10000010000000000000001 /* Exceptions for "RexApp" folder in "RexApp" target */,
+			);
+			path = RexApp;
+			sourceTree = "<group>";
+		};
+		S10000020000000000000001 /* RexAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RexAppTests;
+			sourceTree = "<group>";
+		};
+		S10000030000000000000001 /* RexAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RexAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000010000000000000001 /* LiveKit in Frameworks */,
+				B10000020000000000000001 /* RexCore in Frameworks */,
+				B10000020000000000000002 /* RexCoreUI in Frameworks */,
+				B10000020000000000000003 /* RexVoice in Frameworks */,
+				B10000020000000000000004 /* RexFixtures in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000020000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000030000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				F10000040000000000000001 /* Base.xcconfig */,
+				S10000010000000000000001 /* RexApp */,
+				S10000020000000000000001 /* RexAppTests */,
+				S10000030000000000000001 /* RexAppUITests */,
+				G10000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000010000000000000001 /* RexApp.app */,
+				F10000020000000000000001 /* RexAppTests.xctest */,
+				F10000030000000000000001 /* RexAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000010000000000000001 /* RexApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000010000000000000001 /* Build configuration list for PBXNativeTarget "RexApp" */;
+			buildPhases = (
+				D10000010000000000000001 /* Sources */,
+				D10000010000000000000002 /* Frameworks */,
+				D10000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				S10000010000000000000001 /* RexApp */,
+			);
+			name = RexApp;
+			packageProductDependencies = (
+				P10000020000000000000001 /* LiveKit */,
+				P10000040000000000000001 /* RexCore */,
+				P10000040000000000000002 /* RexCoreUI */,
+				P10000040000000000000003 /* RexVoice */,
+				P10000040000000000000004 /* RexFixtures */,
+			);
+			productName = RexApp;
+			productReference = F10000010000000000000001 /* RexApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A10000020000000000000001 /* RexAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000020000000000000001 /* Build configuration list for PBXNativeTarget "RexAppTests" */;
+			buildPhases = (
+				D10000020000000000000001 /* Sources */,
+				D10000020000000000000002 /* Frameworks */,
+				D10000020000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T10000010000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				S10000020000000000000001 /* RexAppTests */,
+			);
+			name = RexAppTests;
+			productName = RexAppTests;
+			productReference = F10000020000000000000001 /* RexAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A10000030000000000000001 /* RexAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000030000000000000001 /* Build configuration list for PBXNativeTarget "RexAppUITests" */;
+			buildPhases = (
+				D10000030000000000000001 /* Sources */,
+				D10000030000000000000002 /* Frameworks */,
+				D10000030000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T10000030000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				S10000030000000000000001 /* RexAppUITests */,
+			);
+			name = RexAppUITests;
+			productName = RexAppUITests;
+			productReference = F10000030000000000000001 /* RexAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		R10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A10000010000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					A10000020000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A10000010000000000000001;
+					};
+					A10000030000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A10000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = L10000000000000000000001 /* Build configuration list for PBXProject "RexApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G10000010000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				P10000010000000000000001 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+				P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = G10000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000010000000000000001 /* RexApp */,
+				A10000020000000000000001 /* RexAppTests */,
+				A10000030000000000000001 /* RexAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D10000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000020000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000030000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		T10000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000010000000000000001 /* RexApp */;
+			targetProxy = C10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		T10000030000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000010000000000000001 /* RexApp */;
+			targetProxy = C10000030000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		X10000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F10000040000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		X10000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F10000040000000000000001 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		X10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RexApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		X10000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RexApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		X10000020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RexApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RexApp";
+			};
+			name = Debug;
+		};
+		X10000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RexApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RexApp";
+			};
+			name = Release;
+		};
+		X10000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RexApp;
+			};
+			name = Debug;
+		};
+		X10000030000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nathan.rex.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RexApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L10000000000000000000001 /* Build configuration list for PBXProject "RexApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X10000000000000000000001 /* Debug */,
+				X10000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L10000010000000000000001 /* Build configuration list for PBXNativeTarget "RexApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X10000010000000000000001 /* Debug */,
+				X10000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L10000020000000000000001 /* Build configuration list for PBXNativeTarget "RexAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X10000020000000000000001 /* Debug */,
+				X10000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L10000030000000000000001 /* Build configuration list for PBXNativeTarget "RexAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X10000030000000000000001 /* Debug */,
+				X10000030000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../shared/RexCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		P10000010000000000000001 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 2.20.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P10000020000000000000001 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10000010000000000000001 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+		P10000040000000000000001 /* RexCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexCore;
+		};
+		P10000040000000000000002 /* RexCoreUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexCoreUI;
+		};
+		P10000040000000000000003 /* RexVoice */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexVoice;
+		};
+		P10000040000000000000004 /* RexFixtures */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10000030000000000000001 /* XCLocalSwiftPackageReference "../shared/RexCore" */;
+			productName = RexFixtures;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = R10000010000000000000001 /* Project object */;
+}

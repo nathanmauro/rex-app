@@ -1,0 +1,28 @@
+{
+  "configurations" : [
+    {
+      "id" : "A3125BF8-96DA-4373-9B25-6EBE0BA0AA50",
+      "name" : "Live upload",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "defaultTestExecutionTimeAllowance" : 120,
+    "maximumTestExecutionTimeAllowance" : 120,
+    "preferredScreenCaptureFormat" : "screenshots",
+    "testTimeoutsEnabled" : true,
+    "uiTestingScreenshotsLifetime" : "keepNever"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:RexApp.xcodeproj",
+        "identifier" : "A10000030000000000000001",
+        "name" : "RexAppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
